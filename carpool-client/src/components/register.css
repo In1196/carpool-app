@@ -1,0 +1,24 @@
+input {
+    display: flex;
+    flex-direction: column;
+    margin: 5px;
+}
+
+button {
+    margin: 5px;
+}
+
+.name-password {
+    display: flex;
+    flex-direction: row;
+}
+
+.family {
+    display: flex;
+    flex-direction: row;
+}
+
+.family-info {
+    margin-bottom: 15px;
+    
+}

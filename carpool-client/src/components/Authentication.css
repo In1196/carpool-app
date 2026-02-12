@@ -1,0 +1,44 @@
+#authentication {
+    background-color: #f9f9f9;
+    padding: 20px;
+    border: 1px solid #eee;
+    border-radius: 5px;
+    margin: 20px 0;
+}
+
+#authentication h2 {
+    margin-top: 0;
+}
+
+#authentication form {
+    display: flex;
+    flex-direction: column;
+}
+
+#authentication input {
+    margin-bottom: 10px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+#authentication button {
+    padding: 10px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+#authentication button:hover {
+    background-color: #0056b3;
+}
+
+h2, h3 {
+    color: #333;
+}
+
+#authentication p {
+    color: #222; 
+}
