@@ -5,11 +5,23 @@
   "scripts": {
     "start": "nodemon app.js"
   },
-  "keywords": [],
+  "keywords": [
+    "carpool",
+    "mern",
+    "express",
+    "mongodb",
+    "socket.io",
+    "real-time",
+    "websocket"
+  ],
   "author": "Yakov Niman",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/In1196/carpool-app.git"
+  },
   "type": "module",
- "description": "Backend Express server for the Carpool Coordination app with MongoDB and Socket.IO support",
+  "description": "Backend Express server for the Carpool Coordination app with MongoDB and Socket.IO support",
   "dependencies": {
     "bcrypt": "^6.0.0",
     "cors": "^2.8.5",
