@@ -9,8 +9,10 @@ router.use((req, res, next) => {
     next();
 });
 
+router.use(LoggedInOnlyMiddleware);
+
 router.route('/')
-    .get(LoggedInOnlyMiddleware, async (req, res, next) => {
+    .get( async (req, res, next) => {
         try {
             let id = req.session.carpoolId;
             const resultCarpool = await req.carpoolList.findOne({ _id: ObjectId.createFromHexString(id) });
@@ -22,7 +24,7 @@ router.route('/')
         } catch (e) {
             next(e);
         }
-    }).post(LoggedInOnlyMiddleware, async (req, res, next) => {
+    }).post( async (req, res, next) => {
         req.body.date = new Date();
         req.body.time = new Date().toLocaleTimeString();
         req.body.onlyDate = new Date().toLocaleDateString();

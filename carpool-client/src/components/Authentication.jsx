@@ -30,7 +30,6 @@ export default function Authentication() {
 
     return (
         <div>
-
             <div id="authentication">
                 <h2>Welcome to OurCarpool!- Your hub for Carpooling made easy!</h2>
                 {!carpoolName ?

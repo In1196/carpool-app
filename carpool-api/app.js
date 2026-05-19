@@ -18,13 +18,15 @@ const io = new Server(server, {
         credentials: true
     }
 });
+const uri = process.env.MONGODB_URI || 'mongodb://localhost:27017';
+const client = new MongoClient(uri);
 
 app.use(session({
     secret: process.env.SESSION_SECRET,
     resave: false,
     saveUninitialized: false,
     cookie: {
-        maxAge: (24 * 60 * 60 * 1000) 
+        maxAge: (24 * 60 * 60 * 1000)
     }
 }))
 
@@ -36,9 +38,8 @@ app.use(cors({
     credentials: true
 }));
 
-const uri = process.env.MONGODB_URI || 'mongodb://localhost:27017';
+
 app.use(async (req, res, next) => {
-    const client = new MongoClient(uri);
     req.database = client.db('carpool');
     req.io = io;
     next();

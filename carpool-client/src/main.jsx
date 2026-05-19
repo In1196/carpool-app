@@ -14,7 +14,6 @@ createRoot(document.getElementById('root')).render(
         <Routes>
             <Route path="/" element={<App />}>
                 <Route index element={<Authentication />} />
-
                 <Route path="/Routes" element={<TheRoutes />} />
                 <Route path="/Schedule" element={<Schedule />} />
                 <Route path="/MessageBoard" element={<MessageBoard />} />

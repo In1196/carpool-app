@@ -1,6 +1,7 @@
 import express from 'express';
 import bcrypt from 'bcrypt';
 import { isFuture, isToday } from "date-fns";
+import { ObjectId } from 'mongodb';
 
 const router = express.Router();
 
@@ -32,14 +33,15 @@ router.post('/login', async (req, res, next) => {
         }
 
         req.session.carpoolName = req.body.carpoolName;
-        req.session.currentFamilyName = req.body.currentFamilyName; 
+        req.session.currentFamilyName = req.body.currentFamilyName;
         req.session.description = resultCarpool.description;
         req.session.carpoolId = resultCarpool._id.toString();
-        req.session.families = families; 
-        req.session.destinationAddress = resultCarpool.destinationAddress;
-        req.session.carpoolDates = resultCarpool.carpoolDates;
-        req.session.schedule = resultCarpool.schedule;
-        req.session.nextDriver = resultCarpool.schedule.find(d => isToday(d.date) || isFuture(d.date));//returns an object of date, and familyName and familyAddress object
+
+        // req.session.families = families; 
+        // req.session.destinationAddress = resultCarpool.destinationAddress;
+        // req.session.carpoolDates = resultCarpool.carpoolDates;
+        // req.session.schedule = resultCarpool.schedule;
+        req.session.nextDriver = resultCarpool.schedule?.find(d => isToday(d.date) || isFuture(d.date));//returns an object of date, and familyName and familyAddress object
 
         res.status(204).end();
     } catch (e) {
@@ -54,7 +56,13 @@ router.get('/checkForSession', async (req, res, next) => {
         return res.status(401).json({ message: 'No active session' });
     }
 
-    const nextD = req.session.schedule.find(d => isToday(d.date) || isFuture(d.date));
+    let id = req.session.carpoolId;
+    const resultCarpool = await req.carpoolList.findOne({ _id: ObjectId.createFromHexString(id) });
+    if (!resultCarpool) {
+        throw new Error('loading of carpool document in /routes failed');
+    }
+
+    const nextD = resultCarpool.schedule?.find(d => isToday(d.date) || isFuture(d.date));
 
     const session = {
         carpoolName: req.session.carpoolName,
@@ -107,7 +115,6 @@ router.post('/register', async (req, res, next) => {
         }
         next(e);
     }
-    next();
 });
 
 router.post('/logout', (req, res, next) => {

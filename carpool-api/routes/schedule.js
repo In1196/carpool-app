@@ -1,20 +1,30 @@
 import express from 'express';
 import LoggedInOnlyMiddleware from '../LoggedInOnlyMiddleware.js';
+import { ObjectId } from 'mongodb';
 
 const router = express.Router();
 
-router.route('/')
-    .get(LoggedInOnlyMiddleware, (req, res, next) => {
+router.use((req, res, next) => {
+    req.carpoolList = req.database.collection('carpoolList');
+    next();
+});
 
-        if (!req.session) {
-            return res.status(401).json({ error: 'No session found' });
+router.use(LoggedInOnlyMiddleware);
+
+router.route('/')
+    .get(async (req, res, next) => {
+
+        let id = req.session.carpoolId;
+        const resultCarpool = await req.carpoolList.findOne({ _id: ObjectId.createFromHexString(id) });
+        if (!resultCarpool) {
+            throw new Error('loading of carpool document in /routes failed');
         }
 
         res.json({
-            families: req.session.families,
+            families: resultCarpool.families,
             currentFamilyName: req.session.currentFamilyName,
-            carpoolDates: req.session.carpoolDates,
-            schedule: req.session.schedule
+            carpoolDates: resultCarpool.carpoolDates,
+            schedule: resultCarpool.schedule
         });
     })
 
