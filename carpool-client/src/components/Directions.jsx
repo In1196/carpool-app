@@ -6,7 +6,7 @@ import {
     useMap,
 } from "@vis.gl/react-google-maps";
 
-export default function Directions({ origin, stops, destination }) {
+export default function Directions({ origin, stops, destination, onError }) {
     const map = useMap();
     const routesLibrary = useMapsLibrary("routes");
     const [directionsService, setDirectionsService] = useState();
@@ -21,6 +21,7 @@ export default function Directions({ origin, stops, destination }) {
 
     useEffect(() => {
         if (!directionsService || !directionsRenderer|| !origin ||!destination ) return;
+        let cancelled = false;
         directionsService.route({
             origin: origin.familyAddress,
             destination: destination,
@@ -28,13 +29,20 @@ export default function Directions({ origin, stops, destination }) {
             travelMode: google.maps.TravelMode.DRIVING,
             provideRouteAlternatives: true 
         }).then(response => {
+            if (cancelled) return;
+            onError('');
             directionsRenderer.setDirections(response);
             setRoutes(response.routes);
             if (response.routes[0] && response.routes[0].bounds) {
                 map.fitBounds(response.routes[0].bounds);
             }
-        })
-    }, [directionsService, directionsRenderer, origin, destination, stops, map]);
+        }).catch(error => {
+            if (cancelled) return;
+            console.error(error);
+            onError('Unable to load directions. Please try again.');
+        });
+        return () => { cancelled = true; };
+    }, [directionsService, directionsRenderer, origin, destination, stops, map, onError]);
 
     return null;
 }

@@ -1,13 +1,17 @@
 import { useNavigate } from "react-router";
+import { useState } from "react";
+import { apiUrl } from '../apiUrl';
 
 export default function Logout({ setCarpoolName, setFamilyName, familyName, carpoolName }) {
 
     let navigate = useNavigate();
+    const [error, setError] = useState('');
 
     async function logout(e) {
         e.preventDefault();
+        setError('');
         try {
-            const response = await fetch('http://localhost:8080/logout',
+            const response = await fetch(`${apiUrl}/logout`,
                 {
                     method: 'POST',
                     credentials: 'include'
@@ -21,13 +25,15 @@ export default function Logout({ setCarpoolName, setFamilyName, familyName, carp
             navigate('/');
         } catch (e) {
             console.error(e);
+            setError('Unable to log out. Please try again.');
         }
     }
 
     return (
-        <div>
-            {carpoolName}: Logged in as {familyName}
+        <div className="account">
+            <div className="account-name">{carpoolName}<span>{familyName}</span></div>
             <button onClick={logout}>Logout</button>
+            {error && <p className="account-error" role="alert">{error}</p>}
             
         </div>
     )

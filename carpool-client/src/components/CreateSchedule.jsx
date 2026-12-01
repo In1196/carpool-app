@@ -51,41 +51,31 @@ export default function CreateSchedule({ selectedDates, setSelectedDates }) {
     }, [selectedDates, weekSelect]);
 
     return (
-        <div>
-            <h2>Create Schedule</h2>
-            <p>Please choose a start and end date</p>
-            <form>
-                <div>
-                    <label>Start Date:</label>
-                    <DatePicker selected={startDate} onChange={date => setStartDate(date)} />
+        <div className="schedule-builder">
+            <div className="schedule-builder-copy">
+                <h3>Set your schedule</h3>
+                <p>Choose your date range, then select the days you’ll be riding.</p>
+                <div className="date-range">
+                    <div className="field"><label htmlFor="schedule-start">Start date</label><DatePicker id="schedule-start" selected={startDate} onChange={date => setStartDate(date)} /></div>
+                    <div className="field"><label htmlFor="schedule-end">End date</label><DatePicker id="schedule-end" selected={endDate} onChange={date => setEndDate(date)} /></div>
                 </div>
-                <div>
-                    <label>End Date:</label>
-                    <DatePicker selected={endDate} onChange={date => setEndDate(date)} />
-                </div>
-
-                <p>Select the days of the week, or select all days:</p>
-
-                <div className='toggleButtonDiv'>
-                    <ToggleButtonGroup
-                        value={weekSelect}
-                        color="secondary"
-                        onChange={handleWeekdayToggle}
-                    >
-                        <ToggleButton value={0} >Su</ToggleButton>
-                        <ToggleButton value={1} >Mo</ToggleButton>
-                        <ToggleButton value={2} >Tu</ToggleButton>
-                        <ToggleButton value={3} >We</ToggleButton>
-                        <ToggleButton value={4} >Th</ToggleButton>
-                        <ToggleButton value={5} >Fr</ToggleButton>
-                        <ToggleButton value={6} >Sa</ToggleButton>
+                <span className="field-label">Repeat on</span>
+                <div className="toggleButtonDiv">
+                    <ToggleButtonGroup value={weekSelect} onChange={handleWeekdayToggle} aria-label="Days of the week">
+                        <ToggleButton value={0} aria-label="Sunday">Su</ToggleButton>
+                        <ToggleButton value={1} aria-label="Monday">Mo</ToggleButton>
+                        <ToggleButton value={2} aria-label="Tuesday">Tu</ToggleButton>
+                        <ToggleButton value={3} aria-label="Wednesday">We</ToggleButton>
+                        <ToggleButton value={4} aria-label="Thursday">Th</ToggleButton>
+                        <ToggleButton value={5} aria-label="Friday">Fr</ToggleButton>
+                        <ToggleButton value={6} aria-label="Saturday">Sa</ToggleButton>
                     </ToggleButtonGroup>
                 </div>
-                <button onClick={createRange}>Select all Days</button>
-            </form>
-
-            <form action="">
-                <div className="datepicker-inline-wrapper" >
+                <button className="button button-secondary select-all-days" type="button" onClick={createRange}>Select all days</button>
+            </div>
+            <div className="schedule-calendar">
+                <div className="calendar-caption"><strong>Your dates</strong><span>{selectedDates?.length || 0} selected</span></div>
+                <div className="datepicker-inline-wrapper">
                     <DatePicker
                         selectedDates={selectedDates}
                         selectsMultiple
@@ -95,10 +85,10 @@ export default function CreateSchedule({ selectedDates, setSelectedDates }) {
                         shouldCloseOnSelect={false}
                         inline
                     >
-                        <div style={{ color: "blue" }}>Or click to add/remove a day</div>
                     </DatePicker>
                 </div>
-            </form>
+                <p>Click a date to add or remove it.</p>
+            </div>
         </div>
     )
 }
