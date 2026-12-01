@@ -3,19 +3,33 @@ import { useState } from "react";
 import { SearchBox } from '@mapbox/search-js-react';
 import { useNavigate } from "react-router";
 import CreateSchedule from "./CreateSchedule.jsx";
+import { apiUrl } from '../apiUrl';
+
+const searchTheme = {
+    variables: {
+        unit: '16px',
+        padding: '14px',
+        colorPrimary: '#214f43',
+        colorText: '#19332e',
+        border: '1px solid #dce5dc',
+        borderRadius: '9px',
+        boxShadow: 'none',
+        fontFamily: '"Segoe UI", "Helvetica Neue", sans-serif'
+    }
+};
 
 export default function Register() {
 
     const webboxToken = import.meta.env.VITE_MAPBOX_TOKEN;
     let navigate = useNavigate();
     const [success, setSuccess] = useState(false);
+    const [error, setError] = useState(null);
     const [selectedDates, setSelectedDates] = useState([new Date()]);
 
     const [formData, setformData] = useState({
         carpoolName: '',
         password: '',
         description: '',
-        families: [{ familyName: '', familyAddress: '' }, { familyName: '', familyAddress: '' }],
         destination: '',
         destinationAddress: '',
         messages: [],
@@ -25,7 +39,7 @@ export default function Register() {
     const [families, setFamInputs] = useState([{ familyName: '', familyAddress: '' }, { familyName: '', familyAddress: '' }]);
 
     const handleAddInput = () => {
-        setFamInputs([...families, {}]);
+        setFamInputs([...families, { familyName: '', familyAddress: '' }]);
     };
 
     const handleFamilyNameChange = (e, index) => {
@@ -35,7 +49,6 @@ export default function Register() {
                 fam
         );
         setFamInputs(newFamilies);
-        setformData({ ...formData, families: families });
     };
 
     const handleFamilyAddressChange = (e, index) => {
@@ -45,7 +58,6 @@ export default function Register() {
                 : fam
         );
         setFamInputs(newFamilies);
-        setformData({ ...formData, families: families })
     }
 
     const handleAddressSelection = (index, address) => {
@@ -55,23 +67,22 @@ export default function Register() {
                 fam
         );
         setFamInputs(newFamilies);
-        setformData({ ...formData, families: families })
     }
 
     const handleDeleteInput = (index) => {
         const newArray = [...families];
         newArray.splice(index, 1);
         setFamInputs(newArray);
-        setformData({ ...formData, families: families })
     };
 
     async function register(e) {
 
-        const updatedFormData = { ...formData, carpoolDates: selectedDates };
+        const updatedFormData = { ...formData, families, carpoolDates: selectedDates };
 
         e.preventDefault();
+        setError(null);
         try {
-            const response = await fetch('http://localhost:8080/register', {
+            const response = await fetch(`${apiUrl}/register`, {
                 method: 'POST',
                 body: JSON.stringify(updatedFormData),
                 headers: {
@@ -82,7 +93,8 @@ export default function Register() {
 
             if (!response.ok) {
                 const msg = await response.text();
-                throw new Error(`${response.status} - ${msg ?? response.statusText}`);
+                throw new Error(response.status === 400 || response.status === 409
+                    ? msg : 'Unable to register. Please try again.');
             }
 
             setSuccess(true);
@@ -92,82 +104,60 @@ export default function Register() {
 
         } catch (e) {
             console.error(e);
+            setError(e instanceof TypeError ? 'Unable to connect. Please try again.' : e.message);
         }
     }
 
     return (
-        <div>
+        <div className="container page">
             {!success ? (
-                <div>
-                    <h2>Register Your Carpool</h2>
-                    <form onSubmit={register}>
-                        <div className="name-password">
-                            <p>Please choose a carpool name and password:</p>
-                            <input name="carpoolName" required placeholder="Carpool Name" value={formData.carpoolName} onChange={e => setformData({ ...formData, carpoolName: e.target.value })} />
-                            <input type="password" name="password" placeholder="Password" required value={formData.password} onChange={e => setformData({ ...formData, password: e.target.value })} />
+                <div className="registration-layout">
+                    <aside className="registration-intro">
+                        <span className="eyebrow">Let’s get going</span>
+                        <h1>Good rides start <em>here.</em></h1>
+                        <p>A few details now, and a lot less back-and-forth later. Let’s set up your carpool.</p>
+                        <div className="setup-guide">
+                            <div><span>01</span><p><strong>The basics</strong><small>Give your carpool a name.</small></p></div>
+                            <div><span>02</span><p><strong>Your people</strong><small>Add the families riding with you.</small></p></div>
+                            <div><span>03</span><p><strong>The plan</strong><small>Choose a destination and dates.</small></p></div>
                         </div>
-
-                        <div className="description">
-                            <p>Short Description (optional)</p>
-                            <input name="description"  placeholder="Description" value={formData.description} onChange={e => setformData({ ...formData, description: e.target.value })} />
-                        </div>
-
-                        <h3>Family Information</h3>
-                        {families.map((family, index) => (
-                            <div key={index} className="family-info">
-                                <div className="family">
-                                    <input type="text" name="familyName" required placeholder="Family Name" value={families[index].familyName} onChange={(event) => handleFamilyNameChange(event, index)} />
-
-                                    <SearchBox
-                                        required
-                                        accessToken={webboxToken}
-                                        placeholder="Enter Family Address"
-                                        value={families[index].familyAddress}
-                                        onChange={(event) => handleFamilyAddressChange(event, index)}
-                                        onRetrieve={(result) => handleAddressSelection(index, result.features[0].properties.full_address)}
-                                    />
-                                    {families.length > 1 && (
-                                        <button onClick={() => handleDeleteInput(index)}>Delete Family</button>
-                                    )}
-                                </div>
-
-                                {index === families.length - 1 && (
-                                    <button type="button" onClick={handleAddInput}>Add Family</button>
-                                )}
+                    </aside>
+                    <form className="registration-form surface" onSubmit={register}>
+                        <div className="form-section">
+                            <div className="section-title"><span>01</span><div><h2>The basics</h2><p>First, let’s get to know your carpool.</p></div></div>
+                            <div className="form-grid">
+                                <div className="field"><label htmlFor="register-name">Carpool name</label><input id="register-name" name="carpoolName" required placeholder="e.g. Morning school run" value={formData.carpoolName} onChange={e => setformData({ ...formData, carpoolName: e.target.value })} /></div>
+                                <div className="field"><label htmlFor="register-password">Group password</label><input id="register-password" type="password" name="password" autoComplete="new-password" placeholder="Choose a password" required value={formData.password} onChange={e => setformData({ ...formData, password: e.target.value })} /></div>
+                                <div className="field field-wide"><label htmlFor="register-description">Description <span className="optional">(optional)</span></label><input id="register-description" name="description" placeholder="What brings your group together?" value={formData.description} onChange={e => setformData({ ...formData, description: e.target.value })} /></div>
                             </div>
-                        ))}
-                        <h3>Destination Information</h3>
-                        <SearchBox
-                            name="destinationAddress"
-                            accessToken={webboxToken}
-                            placeholder="Search for a location"
-                            value={formData.destinationAddress}
-                            onChange={e => setformData({ ...formData, destinationAddress: e.target.value })}
-                            onRetrieve={(result) => {
-                                setformData({ ...formData, destinationAddress: result.features[0].properties.full_address });
-                            }}
-                            options={{
-                                language: 'en',
-                                country: 'US'
-                            }}
-                        />
-
-                        <CreateSchedule selectedDates={selectedDates} setSelectedDates={setSelectedDates} />
-
-                        <button onSubmit={register}>Create Carpool</button>
+                        </div>
+                        <div className="form-section">
+                            <div className="section-title"><span>02</span><div><h2>Your people</h2><p>Add the families and their pickup addresses.</p></div></div>
+                            {families.map((family, index) => (
+                                <div key={index} className="family-card">
+                                    <div className="family-card-heading"><strong>Family {index + 1}</strong>{families.length > 1 && <button className="remove-family" type="button" aria-label={`Remove family ${index + 1}`} onClick={() => handleDeleteInput(index)}>Remove</button>}</div>
+                                    <div className="form-grid">
+                                        <div className="field"><label htmlFor={`family-name-${index}`}>Family name</label><input id={`family-name-${index}`} type="text" name="familyName" required placeholder="Enter a family name" value={family.familyName} onChange={(event) => handleFamilyNameChange(event, index)} /></div>
+                                        <div className="field"><span className="field-label">Pickup address</span><SearchBox theme={searchTheme} accessToken={webboxToken} placeholder="Search for an address" value={family.familyAddress} onChange={value => handleFamilyAddressChange(value, index)} onRetrieve={(result) => handleAddressSelection(index, result.features[0].properties.full_address)} /></div>
+                                    </div>
+                                </div>
+                            ))}
+                            <button className="button button-secondary add-family" type="button" onClick={handleAddInput}><span aria-hidden="true">＋</span> Add another family</button>
+                        </div>
+                        <div className="form-section">
+                            <div className="section-title"><span>03</span><div><h2>The plan</h2><p>Where are you headed, and when?</p></div></div>
+                            <div className="field"><span className="field-label">Destination address</span><SearchBox theme={searchTheme} accessToken={webboxToken} placeholder="Search for your destination" value={formData.destinationAddress} onChange={value => setformData({ ...formData, destinationAddress: value })} onRetrieve={(result) => setformData({ ...formData, destinationAddress: result.features[0].properties.full_address })} options={{ language: 'en', country: 'US' }} /></div>
+                            <CreateSchedule selectedDates={selectedDates} setSelectedDates={setSelectedDates} />
+                        </div>
+                        {error && <p role="alert">{error}</p>}
+                        <div className="form-submit"><p>Your group can sign in once your carpool is created.</p><button className="button button-primary" type="submit">Create carpool <span className="button-arrow" aria-hidden="true">→</span></button></div>
                     </form>
-                    <div className="register-info">
-                        <p>Welcome to OurCarpool! Please register your carpool by filling out the form above.</p>
-                        <p>Make sure to provide a unique carpool name and password.</p>
-                        <p>Register all families that will be part of the carpool, including their names and addresses.</p>
-                        <p>Set a destination address for your carpool.</p>
-                    </div>
                 </div>
             ) : (
-                <div className="register-success">
-                    <p>Registration successful! Redirecting to login...</p>
+                <div className="surface empty-state register-success" role="status">
+                    <span className="eyebrow">All set</span><h2>Your carpool is ready.</h2><p>Taking you back to sign in...</p>
                 </div>
             )}
         </div>
-    )
+    );
 }

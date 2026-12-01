@@ -1,29 +1,23 @@
-.weekDays-selector input {
-  display: none!important;
-}
-
-.weekDays-selector input[type=checkbox] + label {
-  display: inline-block;
-  border-radius: 6px;
-  background: #dddddd;
-  height: 40px;
-  width: 30px;
-  margin-right: 3px;
-  line-height: 40px;
-  text-align: center;
-  cursor: pointer;
-}
-
-.weekDays-selector input[type=checkbox]:checked + label {
-  background: #2AD705;
-  color: #ffffff;
-}
-
-.datepicker-inline-wrapper {
-  max-width: 350px;
-  margin: 0 auto;
-}
-
-.toggleButtonDiv{
-  margin: 10px 0;
+.schedule-builder { display: grid; grid-template-columns: 1fr auto; gap: 22px; margin-top: 25px; padding: 22px; border-radius: 13px; background: #f5f8f2; }
+.schedule-builder h3 { margin: 0 0 7px; font-size: .95rem; }
+.schedule-builder-copy > p, .schedule-calendar > p { color: #87988b; font-size: .76rem; line-height: 1.55; }
+.date-range { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 20px 0; }
+.date-range input { padding: 11px; font-size: .82rem; }
+.react-datepicker-wrapper { width: 100%; }
+.toggleButtonDiv { margin: 10px 0; }
+.toggleButtonDiv .MuiToggleButtonGroup-root { display: flex; flex-wrap: wrap; gap: 5px; }
+.toggleButtonDiv .MuiToggleButtonGroup-grouped { min-width: 34px; padding: 7px 5px; border: 1px solid #dce5db !important; border-radius: 7px !important; background: #fff; color: #61796a; font-family: inherit; font-size: .72rem; font-weight: 700; }
+.toggleButtonDiv .MuiToggleButtonGroup-grouped.Mui-selected { background: #d7e9d8; color: #214f43; }
+.select-all-days { min-height: 37px; padding: 8px 12px; font-size: .75rem; }
+.schedule-calendar { min-width: 0; }
+.calendar-caption { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 10px; font-size: .75rem; }
+.calendar-caption span { color: #82a18a; }
+.schedule-calendar .react-datepicker { border: 1px solid #e1e9de; border-radius: 10px; font-family: inherit; overflow: hidden; }
+.schedule-calendar .react-datepicker__header { border-bottom-color: #e9eee6; background: #fff; }
+.schedule-calendar .react-datepicker__day--selected, .schedule-calendar .react-datepicker__day--keyboard-selected { background: var(--green); color: #fff; }
+.schedule-calendar > p { margin: 8px 0 0; }
+@media (max-width: 1050px) { .schedule-builder { grid-template-columns: 1fr; } }
+@media (max-width: 420px) {
+  .schedule-builder { padding: 12px; }
+  .date-range { grid-template-columns: 1fr; }
 }

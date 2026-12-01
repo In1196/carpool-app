@@ -1,6 +1,7 @@
 import express from 'express';
 import { ObjectId } from 'mongodb';
 import LoggedInOnlyMiddleware from '../LoggedInOnlyMiddleware.js';
+import { validText } from '../validation.js';
 
 const router = express.Router();
 
@@ -9,10 +10,8 @@ router.use((req, res, next) => {
     next();
 });
 
-router.use(LoggedInOnlyMiddleware);
-
 router.route('/')
-    .get( async (req, res, next) => {
+    .get(LoggedInOnlyMiddleware, async (req, res, next) => {
         try {
             let id = req.session.carpoolId;
             const resultCarpool = await req.carpoolList.findOne({ _id: ObjectId.createFromHexString(id) });
@@ -24,18 +23,29 @@ router.route('/')
         } catch (e) {
             next(e);
         }
-    }).post( async (req, res, next) => {
-        req.body.date = new Date();
-        req.body.time = new Date().toLocaleTimeString();
-        req.body.onlyDate = new Date().toLocaleDateString();
-        req.body.author = req.session.currentFamilyName;
+    }).post(LoggedInOnlyMiddleware, async (req, res, next) => {
+        const text = req.body?.body;
+        if (!validText(text, 2000)) {
+            return res.status(400).send('Please enter a message of up to 2,000 characters.');
+        }
+        const now = new Date();
+        const message = {
+            body: text.trim(),
+            date: now,
+            time: now.toLocaleTimeString(),
+            onlyDate: now.toLocaleDateString(),
+            author: req.session.currentFamilyName
+        };
 
         try {
             let id = req.session.carpoolId;
-            const result = await req.carpoolList.updateOne({ _id: ObjectId.createFromHexString(id) }, { $push: { messages: req.body } });
-            req.io.emit('newMessage', req.body);
+            const result = await req.carpoolList.updateOne({ _id: ObjectId.createFromHexString(id) }, { $push: { messages: message } });
+            if (!result.matchedCount) {
+                throw new Error('Carpool not found');
+            }
+            req.io.to(`carpool:${id}`).emit('newMessage', message);
             res.status(201)
-                .send(req.body);
+                .send(message);
         } catch (e) {
             next(e);
         }

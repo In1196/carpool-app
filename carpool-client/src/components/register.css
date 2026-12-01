@@ -1,24 +1,41 @@
-input {
-    display: flex;
-    flex-direction: column;
-    margin: 5px;
+.registration-layout { display: grid; grid-template-columns: minmax(240px, .75fr) minmax(0, 1.65fr); align-items: start; gap: 65px; }
+.registration-intro { position: sticky; top: 35px; }
+.registration-intro h1 { margin: 18px 0; font-family: Georgia, serif; font-weight: 500; font-size: clamp(3rem, 4vw, 4.2rem); line-height: 1.05; letter-spacing: -.05em; }
+.registration-intro h1 em { color: #699b7f; }
+.registration-intro > p { max-width: 310px; color: var(--muted); line-height: 1.75; }
+.setup-guide { display: grid; gap: 24px; margin-top: 42px; }
+.setup-guide > div { display: flex; align-items: flex-start; gap: 15px; }
+.setup-guide > div > span, .section-title > span { display: grid; flex: 0 0 auto; place-items: center; width: 36px; height: 36px; border-radius: 11px; background: #e8f1e7; color: #669078; font-size: .73rem; font-weight: 800; }
+.setup-guide p { margin: 0; }
+.setup-guide strong, .setup-guide small { display: block; }
+.setup-guide strong { font-size: .86rem; }
+.setup-guide small { margin-top: 4px; color: #8a9b90; font-size: .77rem; }
+.registration-form { padding: clamp(24px, 4vw, 42px); }
+.form-section + .form-section { border-top: 1px solid #edf1eb; margin-top: 32px; padding-top: 32px; }
+.section-title { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 24px; }
+.section-title h2 { margin: 1px 0 5px; font-size: 1.15rem; letter-spacing: -.02em; }
+.section-title p { margin: 0; color: #849489; font-size: .83rem; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.field-wide { grid-column: 1 / -1; }
+.optional { color: #9baaa0; font-weight: 400; }
+.family-card { margin-bottom: 12px; padding: 18px; border: 1px solid #edf1ea; border-radius: 12px; background: #fafbf8; }
+.family-card-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; font-size: .83rem; }
+.remove-family { padding: 3px; border: 0; background: none; color: #9a6f60; font-size: .77rem; font-weight: 700; }
+.add-family { min-height: 40px; margin-top: 5px; padding: 9px 13px; font-size: .8rem; }
+.field mapbox-search-box { display: block; width: 100%; }
+.form-submit { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-top: 26px; border-top: 1px solid #edf1eb; }
+.form-submit p { max-width: 260px; margin: 0; color: #8a9b90; font-size: .78rem; line-height: 1.5; }
+.register-success { max-width: 600px; margin: 40px auto; }
+@media (max-width: 900px) {
+  .registration-layout { gap: 30px; grid-template-columns: minmax(200px, .7fr) minmax(0, 1.5fr); }
 }
-
-button {
-    margin: 5px;
+@media (max-width: 720px) {
+  .registration-layout { grid-template-columns: 1fr; }
+  .registration-intro { position: static; }
+  .registration-intro h1 { max-width: 440px; }
+  .setup-guide { display: none; }
+  .form-grid { grid-template-columns: 1fr; }
+  .field-wide { grid-column: auto; }
+  .form-submit { align-items: stretch; flex-direction: column; }
 }
-
-.name-password {
-    display: flex;
-    flex-direction: row;
-}
-
-.family {
-    display: flex;
-    flex-direction: row;
-}
-
-.family-info {
-    margin-bottom: 15px;
-    
-}
+@media (max-width: 420px) { .registration-form { padding: 20px; } }
