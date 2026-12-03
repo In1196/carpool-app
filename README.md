@@ -1,21 +1,23 @@
 # Carpool Coordination App (MERN Stack)
 
-A full-stack web application designed to simplify carpool management for families and groups. Users can create carpools, coordinate schedules, view driving routes, and communicate through a real-time message board.
+A full-stack web application designed to simplify carpool management for families and groups. A group can create a carpool, coordinate schedules and driver assignments, view driving routes, and communicate through a real-time message board.
 
 ## 🚗 Features
 
-- **User Authentication**: Secure registration and login system with session management
+- **Carpool Authentication**: Shared group password and family-specific sign-in with session management
 - **Carpool Creation**: Set up carpools with multiple families and destinations
+- **Automatic Driver Rotation**: Assign the next available family as the driver for each selected date
 - **Interactive Scheduling**: 
   - Visual date range selection
   - Toggle specific weekdays
   - Add/remove individual dates
-- **Route Planning**: Integration with Google Maps for turn-by-turn directions to each family's pickup location
+- **Responsive Interface**: Layouts adapt from desktop to mobile screens
+- **Route Planning**: Integration with Google Maps for a driving route through the family's pickup locations
 - **Real-Time Messaging**: Live message board using Socket.IO for instant communication between carpool members
 
 ## ⚠️ Current Status
 
-This is a **functional prototype** demonstrating full-stack development capabilities. The core features are implemented and working, but the UI/UX and CSS styling are intentionally minimal at this stage. Visual design and responsive layout improvements are planned for future iterations.
+This is a **functional prototype** demonstrating full-stack development capabilities. The core features are implemented and working.
 
 ## 🛠️ Tech Stack
 
@@ -41,7 +43,7 @@ Built with the **MERN stack** (MongoDB, Express, React, Node.js)
 ## 📋 Prerequisites
 
 - Node.js (v18 or higher recommended)
-- MongoDB installed and running locally
+- MongoDB running locally or a reachable hosted MongoDB instance
 - Google Maps API key
 - Mapbox API token
 
@@ -49,8 +51,8 @@ Built with the **MERN stack** (MongoDB, Express, React, Node.js)
 
 ### 1. Clone the repository
 ```bash
-git clone <your-repo-url>
-cd Carpool2
+git clone https://github.com/In1196/carpool-app.git
+cd carpool-app
 ```
 
 ### 2. Set up the API server
@@ -119,6 +121,12 @@ npm run dev
 ```
 The client will run on http://localhost:5173
 
+To build or lint the client:
+```bash
+npm run build
+npm run lint
+```
+
 ### Run the API tests
 ```bash
 cd carpool-api
@@ -130,11 +138,11 @@ for diagnostic details.
 
 ## 📱 Usage
 
-1. **Register** - Create a new account or login with existing credentials
-2. **Create a Carpool** - Set up your carpool with family names and destination
-3. **Schedule** - Select the dates your carpool will operate using the date picker
-4. **View Routes** - Get turn-by-turn directions to each family's location
-5. **Message Board** - Communicate with other carpool members in real-time
+1. **Create a Carpool** - Register the carpool with a shared password, family names and pickup addresses, destination, and operating dates
+2. **Sign In** - Select the carpool and your family, then enter the shared group password
+3. **Schedule** - Review upcoming rides and their automatically assigned drivers
+4. **View Routes** - See a driving route from your family's pickup location through the other stops to the destination
+5. **Message Board** - Communicate with other members of the same carpool in real time
 
 Registration accepts 1–20 families and 1–500 valid dates. Names are limited to
 100 characters, addresses to 250, descriptions to 500, and passwords to 72 UTF-8
@@ -152,33 +160,35 @@ bytes. Messages must contain text and are limited to 2,000 characters.
 ## 🏗️ Project Structure
 
 ```
-Carpool2/
+carpool-app/
+├── LICENSE
+├── README.md
+├── Carpool2.code-workspace
 ├── carpool-api/          # Backend Express server
+│   ├── test/             # Node test suite
 │   ├── routes/           # API route handlers (authentication, messages, routes, schedule)
 │   ├── app.js            # Main server file
-│   └── LoggedInOnlyMiddleware.js  # Authentication middleware
+│   ├── sessionConfig.js  # Session and production security configuration
+│   └── validation.js     # Shared input validators
 └── carpool-client/       # Frontend React application
     └── src/
-        ├── components/   # React components (Header, Login, Register, etc.)
+        ├── components/   # React pages, UI components, and component styles
         ├── App.jsx       # Main app component
-        ├── main.jsx      # Entry point
-        └── assets/       # Static assets
+        ├── apiUrl.js     # Development/production API URL configuration
+        └── main.jsx      # Entry point
 ```
 
 ## 🔮 Future Enhancements
 
-- **UI/UX Overhaul** - Enhanced visual design, improved user experience, and modern styling
-- **Responsive Design** - Mobile-friendly layouts and on-the-go accessibility
 - Email/SMS notifications for schedule reminders
 - Calendar integration (Google Calendar, iCal)
 - Payment splitting for gas/expenses
-- Driver rotation automation
 - Mobile app (React Native)
 - Group voting for schedule changes
 
 ## 📄 License
 
-This project is open source and available for educational purposes.
+This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
 
 ## 👨‍💻 Author
 
