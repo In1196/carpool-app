@@ -47,10 +47,10 @@ app.use(async (req, res, next) => {
     next();
 })
 
-app.use('/', Authentication);
-app.use('/messages', Messages);
-app.use('/routes', Routes);
-app.use('/schedule', Schedule);
+app.use('/api', Authentication);
+app.use('/api/messages', Messages);
+app.use('/api/routes', Routes);
+app.use('/api/schedule', Schedule);
 
 app.use(function (req, res, next) {
     const error = new Error('404. Not found.');
