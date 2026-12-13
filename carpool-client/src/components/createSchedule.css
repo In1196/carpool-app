@@ -14,7 +14,11 @@
 .calendar-caption span { color: #82a18a; }
 .schedule-calendar .react-datepicker { border: 1px solid #e1e9de; border-radius: 10px; font-family: inherit; overflow: hidden; }
 .schedule-calendar .react-datepicker__header { border-bottom-color: #e9eee6; background: #fff; }
-.schedule-calendar .react-datepicker__day--selected, .schedule-calendar .react-datepicker__day--keyboard-selected { background: var(--green); color: #fff; }
+.schedule-calendar .react-datepicker__day--selected { background: var(--green); color: #fff; }
+.schedule-calendar .react-datepicker__day--keyboard-selected { background: transparent; color: inherit; }
+.schedule-calendar .react-datepicker__day--keyboard-selected:not([aria-disabled=true]):hover { background: #f0f0f0; color: inherit; }
+.schedule-calendar .react-datepicker__day:focus-visible { outline: 2px solid #214f43; outline-offset: -2px; }
+.schedule-calendar .react-datepicker__day--selected:focus-visible { outline-color: #fff; }
 .schedule-calendar > p { margin: 8px 0 0; }
 @media (max-width: 1050px) { .schedule-builder { grid-template-columns: 1fr; } }
 @media (max-width: 420px) {

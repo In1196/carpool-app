@@ -42,7 +42,7 @@ export default function MessageBoard() {
     useEffect(() => {
         if (!carpoolName) return;
 
-        const socketIo = io(apiUrl, { withCredentials: true });
+        const socketIo = io(new URL(apiUrl).origin, { withCredentials: true });
         const handleNewMessage = message => {
             setMessages(prevMessages => [...prevMessages, message]);
         };
